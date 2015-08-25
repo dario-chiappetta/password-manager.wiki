@@ -25,3 +25,7 @@ This is a list of the Connection Messages involved in OTP handling:
         * `ip`
         * `browser`
 * ...
+
+# Note
+* Everytime the user changes his passphrase, the OTP server data (that is, the passphrase itself encrypted using the OTP as key) must be updated accordingly.
+* When the dev backend cannot find a passphrase, it will still return some random data. Therefore this kind of error shows up in the debugger as a _corrupted message_ error.
