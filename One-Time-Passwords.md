@@ -15,3 +15,13 @@ Information about the OTP is distributed in different places of the application:
     * Key (Double SHA-256 hash of the OTP value)
     * Key Checksum (Double SHA-256 hash of Username+OTP), used to verify that an OTP is used with its legit username
     * The Passphrase of the user, encrypted using the OTP as the key
+
+# Messages
+This is a list of the Connection Messages involved in OTP handling:
+* `getOneTimePasswordsDetails` - Returns an object where every key is the reference of a user's OTP, and every value is an Object containing
+    * `status`
+    * `requestDate`
+    * `connection` - Connection information, only for already requested OTPs
+        * `ip`
+        * `browser`
+* ...
