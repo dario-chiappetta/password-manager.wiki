@@ -21,7 +21,7 @@ Signals are the way every application component can **communicate** with the `Ma
 Each `signalName` in the list is thus connected to a handler method `signalName_handler`, that must be defined in `MainController`
 
 ## Differently handled signals
-It is worth noting that two signals don't follow the standard registration path. These signals are `lock` and `unlock`
+It is worth noting that the **`lock`** signal doesn't follow the standard registration path.
 
 ...complete...
 
