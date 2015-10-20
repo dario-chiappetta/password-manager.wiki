@@ -38,7 +38,7 @@ As this variable in this case is not set (the `User` object was just created), `
 
     innerDeferredResult.addMethod(this.connection(), 'message', 'getUserDetails');
 
-The server will then answer with the encrypted index card. The returned server data is then given to `User.unpackServerData()`, which instantiates all the `User.Header.*` objects.
+The server will then answer with the encrypted index card. The returned server data is then given to `User.unpackServerData()`, which instantiates all the `User.Header.*` objects and stores them into the the `User._serverData` field.
 
 The index card is now loaded.
 
@@ -58,4 +58,5 @@ As of today, it is not 100% clear what is the role of the transient state. Its m
 # Record details
 When the User clicks on a card, an additional request is made to the server to download the encrypted card details.
 
-# Editing a record
+# Saving Changes
+Pending changes to the user data have to be **encrypted and sent** to the server to be integrated permanently. This is done through the `User.saveChanges()` method. This method is responsible of aggregating all the current header data into a new index card, and send it to the server with a `saveChanges` message.
