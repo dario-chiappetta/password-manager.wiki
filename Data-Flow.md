@@ -49,6 +49,11 @@ This is done in `User.saveChanges()`, which calls `User.prepareRemoteDataWithKey
 
     deferredResult.addMethod(this.connection(), 'message', 'saveChanges');
 
+# Pending Changes
+[...]
+
+# Transient state
+As of today, it is not 100% clear what is the role of the transient state. Its most likely use is to keep extra information about Direct Logins (and, later, Attachments) that would be lost with the standard rollback procedure.
 
 # Record details
 When the User clicks on a card, an additional request is made to the server to download the encrypted card details.
