@@ -32,6 +32,12 @@ Messages are the way the client JS application makes **API calls** to the backen
 }
 ```
 
+**Note**
+
+To the server knowledge, an attachment could be **available** (its `uploadAttachment` request was completed), **processing** (an `uploadAttachment` request is in progress), or not existing at all.
+
+The only information that is currently used by the client is whether the attachment is available or not. When an attachment is processing, status information comes from the `uploadAttachment` request itself. However, another instance of the client wouldn't have visibility on `uploadAttachment` requests spawned somewhere else: in this case server information is necessary to tell between broken attachments and attachments that are being uploaded. 
+
 ## saveChanges (added or removed attachments)
 **Request**
 
