@@ -80,9 +80,6 @@ Each of these attachments may already be stored in the server, but it is also po
 
 It is also possible that the server has more attachments associated to the record than the ones sent with `saveChanges`. This means that the user has deleted some of the card's attachments: all the attachment data that appears in the server, but doesn't appear in saveChanges should now be removed.
 
-## getRecordDetail
-
-
 ## uploadAttachment
 > **DRAFT**: this method is being converted to use Form data. Do not use this section as a reference for implementation.
 
