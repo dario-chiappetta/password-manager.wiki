@@ -84,6 +84,8 @@ It is also possible that the server has more attachments associated to the recor
 
 
 ## uploadAttachment
+> **DRAFT**: this method is being converted to use Form data. Do not use this section as a reference for implementation.
+
 **Request**
 
     {
@@ -101,6 +103,8 @@ It is also possible that the server has more attachments associated to the recor
 This message is responsible for storing the attachment content in the backend. It should also keep track of the attachment→record relation, that will be needed to compute the `attachmentStatus` result field in `getRedordDetail`.
 
 ## downloadAttachment
+> **DRAFT**: this method is being converted to use Form data. Do not use this section as a reference for implementation.
+
 **Request**
 
     {
