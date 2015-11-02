@@ -85,7 +85,7 @@ It is also possible that the server has more attachments associated to the recor
 
 FormData:
 
-* method: `uploadAttachment`
+* method: `message`
 * version: [...]
 * parameters: `{..., parameters: {..., parameters: {..., parameters: <PARAMETERS>}}}`
 * data: _(blob)_
