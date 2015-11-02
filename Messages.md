@@ -81,15 +81,24 @@ Each of these attachments may already be stored in the server, but it is also po
 It is also possible that the server has more attachments associated to the record than the ones sent with `saveChanges`. This means that the user has deleted some of the card's attachments: all the attachment data that appears in the server, but doesn't appear in saveChanges should now be removed.
 
 ## uploadAttachment
-> **DRAFT**: this method is being converted to use Form data. Do not use this section as a reference for implementation.
-
 **Request**
 
+FormData:
+
+* method: `uploadAttachment`
+* version: [...]
+* parameters: `{..., parameters: {..., parameters: {..., parameters: <PARAMETERS>}}}`
+* data: _(blob)_
+
+\<PARAMETERS\>:
+
+```js
     {
         attachmentReference: 'c01d4514b96d9b7cc3f08348a40581a70f7c6a7ba4df8ec8397162386c18abd8',
         recordReference: 'b56413ce2384696e76261660790d452997ff59f3d9feaa90b1dc3ad121d3558d',
-        data: 'hgG1xJ8ZXJQigMMwL1xaqVZfY8lxVZrqU1udlTRh8BF...' (base64)
+        version: '1.0'
     }
+```
 
 **Response**
 
