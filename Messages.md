@@ -88,7 +88,7 @@ FormData:
 * method: `message`
 * version: [...]
 * parameters: `{..., parameters: {..., parameters: {..., parameters: <PARAMETERS>}}}`
-* data: _(blob)_
+* arrayBufferData: _(ArrayBuffer)_
 
 \<PARAMETERS\>:
 
@@ -108,8 +108,10 @@ FormData:
 
 This message is responsible for storing the attachment content in the backend. It should also keep track of the attachment→record relation, that will be needed to compute the `attachmentStatus` result field in `getRedordDetail`.
 
+As the attachment binary data can in principle be very big, the payload cannot be sent as a serialized JSON object as it happens with all the other methods. Instead, a Blob object is built from the input Array, and sent with a **FormData** structure. Because of this, the server must be able to receave a `multipart/form-data` request.
+
+
 ## downloadAttachment
-> **DRAFT**: this method is being converted to use Form data. Do not use this section as a reference for implementation.
 
 **Request**
 
@@ -119,10 +121,10 @@ This message is responsible for storing the attachment content in the backend. I
 
 **Response**
 
-    {
-        data: 'hgG1xJ8ZXJQigMMwL1xaqVZfY8lxVZrqU1udlTRh8BF...' (base64)
-    }
+    (ArrayBuffer)
 
 **Notes**
 
-No version information is currently sent: it is probably a good idea to include some.
+As it is for the parameters in `uploadAttachment`, here the result cannot be a JSON serialized string. Instead, binary data are sent from the server, and read as an **ArrayBuffer** by the proxy.
+
+This structure prevents toll information to be piggybacked with the answer: the next request will need to explicitly send a `knock` signal to the server (this happens sutomatically).
