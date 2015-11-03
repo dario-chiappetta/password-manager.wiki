@@ -7,7 +7,7 @@ Messages are the way the client JS application makes **API calls** to the backen
 | `getRecordDetail` | `reference`_(str)_ | Retrieves encrypted record data | `User.getRecordDetail()` |
 | `saveChanges` | `user`_(obj)_<br> `records`_(obj)_ | Sends encrypted user data to the server | `User.saveChanges()` |
 | ... |
-| `uploadAttachment` | `attachmentReference`_(str)_<br> `recordReference`_(str)_<br> `data`_(str)_ | Sends attachment data | `MainController.uploadMessageCallback()` |
+| `uploadAttachment` | `attachmentReference`_(str)_<br> `recordReference`_(str)_<br> `arrayBufferData`_(str)_ | Sends attachment data | `MainController.uploadMessageCallback()` |
 | `downloadAttachment` |  `reference`_(str)_ | Retrieves attachment encrypted data | `MainController.downloadMessageCallback()` |
 
 # Sample messages
