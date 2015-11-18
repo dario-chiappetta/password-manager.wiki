@@ -1,4 +1,4 @@
-Since December 2015 Clipperz supports card attachments, that is, files uploaded and associated with a card.
+As of December 2015 Clipperz supports **card attachments**, that is, files uploaded and associated with a card.
 
 ## Data Structures
 Here's an overview of how the Attachment information is distributed in the system.
@@ -14,3 +14,39 @@ Useful information:
 * https://cryptosense.com/choice-of-algorithms-in-the-w3c-crypto-api/
 * https://www.chromium.org/blink/webcrypto
 * http://blog.engelke.com/2015/03/06/where-can-you-use-the-web-cryptography-api-today/
+
+## Attachment Controller
+The `AttachmentController` holds information about attachments being processed (that is, being uploaded or downloaded).
+
+### Queue and notifications
+The main main data structure involved in the attachment processing is the **queue** (`AttachmentController.fileQueue`). The lifecycle of a queue element is the following:
+* Every time an attachment is uploaded or downloaded, a new queue element is created and set to _WAITING_ status.
+* Every time a new element is queued, the _dispatcher_ (`AttachmentController.dispatchQueueOperations()`) is called. Its purpose is to check for elements in a _WAITING_ status (eg. `WAITING_READ`), and, if there is room for a new operation (eg. when the number of elements being read is less than `MAX_SIMULTANEOUS_READ`), launch the corresponding action (eg. `AttachmentController.readFile()`).
+* Every time an action is over, the element's state is changed to the next one in the pipe, and the dispatcher is called again.
+* The process terminates when the elements reach a status that will not launch a new action. This can be `DONE`, `CANCELED` or `FAILED`.
+* **NOTE**: Queue elements are **unique** respect to their attachment **reference**. That is, the same attachment cannot be in two different states at the same time. This is enforced in the `getAttachment()` method, by removing a possible duplicate before adding a new one.
+
+Besides from the queue, the controller maintains a list of **notifications**. Notifications are essentially pointers to queue elements with a unique ID; their purpose is to enable duplicates when rendering the `AttachmentQueueBox` component.
+
+Most of the times having duplicates does not make sense (eg. an element cannot be in `UPLOADING` and `DOWNLOADING` state at the same time), but in some cases we don't want interface information to be overridden, namely
+* When an attachment is done uploading, the same attachment can be downloaded. Memory of the attachment being uploaded will be lost in the queue when the download process starts.
+* When an attachment is done downloading, the same attachment can be downloaded again. Memory of the attachment being previously downloaded will be lost in the queue when the new download process starts.
+
+### Upload states
+Attachments being **uploaded** will be pipelined through the following states:
+* `WAITING_READ`
+* `READ`
+* `WAITING_ENCRYPT`
+* `ENCRYPTING`
+* `WAITING_UPLOAD`
+* `UPLOADING`
+* `DONE` | `CANCELED` | `FAILED`
+
+### Download states
+Attachments being **downloaded** will be pipelined through the following states:
+* `WAITING_DOWNLOAD`
+* `DOWNLOADING`
+* `WAITING_DECRYPT`
+* `DECRYPTING`
+* `WAITING_SAVE`
+* `DONE` | `CANCELED` | `FAILED`
